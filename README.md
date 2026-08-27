@@ -30,9 +30,12 @@ MeshMind 的解法：**选一台机器做真相源，其余机器把本地 vault
 # 1. 装 sshfs（真相源与被挂载机器都需 fuse 支持）
 sudo apt install -y sshfs
 
-# 2. 取脚本（任一非真相源机器）
-curl -fsSL https://raw.githubusercontent.com/zor199511/mesh-mind/main/mount-vault.sh -o ~/mount-vault.sh
+# 2. 取脚本（任一非真相源机器，推荐 git clone，走 SSH 不受 HTTPS 封锁影响）
+git clone git@github.com:zor199511/mesh-mind.git ~/.cache/mesh-mind
+cp ~/.cache/mesh-mind/mount-vault.sh ~/mount-vault.sh
 chmod +x ~/mount-vault.sh
+# 备选：若你的网络能访问 raw.githubusercontent.com，也可单文件拉取
+#   curl -fsSL https://raw.githubusercontent.com/zor199511/mesh-mind/main/mount-vault.sh -o ~/mount-vault.sh
 
 # 3. 配置：用环境变量，或直接改脚本顶部
 export MESHMIND_REMOTE_HOST="user@your-tailscale-ip"   # 真相源
